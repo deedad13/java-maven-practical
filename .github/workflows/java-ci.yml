@@ -13,34 +13,34 @@ on:
          
 
 jobs:
-    build: 
-    runs-on: ubuntu-latest
+   build: 
+     runs-on: ubuntu-latest
 
 
-    steps:
+     steps:
      
 
-      # step1: Checkout source code 
-      - name: Checkout Code 
-        uses: actions/checkout@v4  
+       # step1: Checkout source code 
+       - name: Checkout Code 
+         uses: actions/checkout@v4  
 
-      # step2: Setup Java
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with: 
-        distribution: temurin
-        java-version: '21'
-        cache: maven
+       # step2: Setup Java
+       - name: Setup Java
+         uses: actions/setup-java@v4
+         with: 
+          distribution: temurin
+          java-version: '21'
+          cache: maven
 
-      # step3: Build application
-      - name: Build
-        run: mvn clean compile 
+       # step3: Build application
+       - name: Build
+         run: mvn clean compile 
       
-     # step4: Run unit tests
-     - name: Test
-       run: mvn test
-
-     # step5: Package application
-     - name: Package
-       run: mvn package -DskipTests
+      # step4: Run unit tests
+       - name: Test
+        run: mvn test
+ 
+      # step5: Package application
+      - name: Package
+        run: mvn package -DskipTests
   
