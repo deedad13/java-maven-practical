@@ -1,46 +1,46 @@
-name: Java Maven CI pipeline 
-
-# Trigger the workflow 
+name: Java Maven CI-CD Pipeline
+ 
+# Trigger workflow on push and pull requests to main
 on:
   push:
     branches:
       - main
-
+ 
   pull_request:
-     branches:
-       - main
-
-         
-
+    branches:
+      - main
+ 
 jobs:
-   build: 
-     runs-on: ubuntu-latest
-
-
-     steps:
-     
-
-       # step1: Checkout source code 
-       - name: Checkout Code 
-         uses: actions/checkout@v4  
-
-       # step2: Setup Java
-       - name: Setup Java
-         uses: actions/setup-java@v4
-         with: 
+ 
+  # =========================
+  # CI JOB
+  # =========================
+  build:
+    name: Build and Test Java Application
+    runs-on: ubuntu-latest
+ 
+    steps:
+ 
+      # Step 1: Checkout source code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+ 
+      # Step 2: Setup Java 21
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
           distribution: temurin
           java-version: '21'
           cache: maven
-
-       # step3: Build application
-       - name: Build
-         run: mvn clean compile 
-      
-      # step4: Run unit tests
-       - name: Test
+ 
+      # Step 3: Compile application
+      - name: Compile
+        run: mvn clean compile
+ 
+      # Step 4: Run unit tests
+      - name: Test
         run: mvn test
  
-      # step5: Package application
+      # Step 5: Package application
       - name: Package
-        run: mvn package -DskipTests
-  
+        run: mvn clean package
